@@ -1,0 +1,16 @@
+pkgname=archcore-branding
+pkgver=0.1
+pkgrel=1
+pkgdesc="ArchCore Linux desktop branding"
+arch=('any')
+url="https://github.com/Matanyakovv/ArchCore"
+source=('logo.png' 'wallpaper.png')
+sha256sums=('365bdd490e79a026900e7446ab93398259b18c124306b94aa90843c1f320933d'
+'b0f56cfa13a4a7231bee6af7ebe88f7177eff3a69e0814de8a3535d0aceb0f9f')
+
+package() {
+    install -Dm644 logo.png "$pkgdir/usr/share/pixmaps/archcore-brand.png"
+    install -Dm644 logo.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/archcore-brand.png"
+    install -Dm644 logo.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/distributor-logo-archcore.png"
+    install -Dm644 wallpaper.png "$pkgdir/usr/share/backgrounds/archcore-brand.png"
+}
