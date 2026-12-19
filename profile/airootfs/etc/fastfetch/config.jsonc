@@ -1,0 +1,9 @@
+{
+  "logo": {
+    "source": "arch",
+    "color": {"1": "magenta", "2": "magenta"}
+  },
+  "display": {
+    "color": {"keys": "magenta", "title": "magenta"}
+  }
+}

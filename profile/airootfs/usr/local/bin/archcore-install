@@ -1,0 +1,7 @@
+#!/bin/bash
+set -e
+sed -i 's/p.is_top_level_profile()]/p.is_top_level_profile() and p.name == "Desktop"]/' /usr/lib/python*/site-packages/archinstall/lib/profile/profiles_handler.py
+sed -i 's/p.is_desktop_type_profile()]/p.is_desktop_type_profile() and p.name == "GNOME"]/' /usr/lib/python*/site-packages/archinstall/lib/profile/profiles_handler.py
+sed -i "s/title_text = 'Archlinux'/title_text = 'ArchCore'/g" /usr/lib/python*/site-packages/archinstall/scripts/guided.py
+echo "Welcome to ArchCore Linux Installer"
+exec archinstall --plugin /usr/local/share/archcore/installer.py "$@"

@@ -1,0 +1,5 @@
+#!/bin/bash
+set -e
+install -Dm644 /etc/os-release /mnt/etc/os-release
+install -Dm644 /etc/issue /mnt/etc/issue
+install -Dm644 /usr/share/pixmaps/archcore.png /mnt/usr/share/pixmaps/archcore.png
