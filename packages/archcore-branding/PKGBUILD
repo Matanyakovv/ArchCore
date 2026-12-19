@@ -1,5 +1,5 @@
 pkgname=archcore-branding
-pkgver=0.2
+pkgver=0.4
 pkgrel=1
 pkgdesc="ArchCore Linux desktop branding"
 arch=('any')
@@ -9,6 +9,9 @@ sha256sums=('365bdd490e79a026900e7446ab93398259b18c124306b94aa90843c1f320933d'
 'b0f56cfa13a4a7231bee6af7ebe88f7177eff3a69e0814de8a3535d0aceb0f9f')
 
 package() {
+    install -Dm755 "$startdir/branding/archcore-desktop" "$pkgdir/usr/bin/archcore-desktop"
+    install -Dm644 "$startdir/branding/kde/metadata.json" "$pkgdir/usr/share/wallpapers/ArchCore/metadata.json"
+    install -Dm644 wallpaper.png "$pkgdir/usr/share/wallpapers/ArchCore/contents/images/1920x1080.png"
     install -Dm644 "$startdir"/branding/90-archcore "$pkgdir/etc/dconf/db/local.d/90-archcore-branding"
     install -Dm644 "$startdir"/branding/90-archcore.gschema.override "$pkgdir/usr/share/glib-2.0/schemas/90-archcore-branding.gschema.override"
     install -Dm644 logo.png "$pkgdir/usr/share/pixmaps/archcore-brand.png"
@@ -16,3 +19,4 @@ package() {
     install -Dm644 logo.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/distributor-logo-archcore.png"
     install -Dm644 wallpaper.png "$pkgdir/usr/share/backgrounds/archcore-brand.png"
 }
+

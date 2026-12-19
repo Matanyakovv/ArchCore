@@ -1,0 +1,35 @@
+#!/bin/bash
+WALL=/usr/share/backgrounds/archcore-brand.png
+LOGO=/usr/share/pixmaps/archcore-brand.png
+
+case "${XDG_CURRENT_DESKTOP,,}" in
+    *cinnamon*)
+        gsettings set org.cinnamon system-icon "$LOGO"
+        gsettings set org.cinnamon.desktop.background picture-uri "file://$WALL"
+        ;;
+    *gnome*|*budgie*)
+        gsettings set org.gnome.desktop.background picture-uri "file://$WALL"
+        gsettings set org.gnome.desktop.background picture-uri-dark "file://$WALL"
+        ;;
+    *kde*)
+        plasma-apply-wallpaperimage "$WALL"
+        ;;
+    *xfce*)
+        while IFS= read -r prop; do
+            xfconf-query -c xfce4-desktop -p "$prop" -s "$WALL"
+        done < <(xfconf-query -c xfce4-desktop -l | grep '/last-image$')
+        ;;
+    *mate*)
+        gsettings set org.mate.background picture-filename "$WALL"
+        ;;
+    *lxqt*|*lxde*)
+        pcmanfm-qt --set-wallpaper="$WALL" 2>/dev/null || pcmanfm --set-wallpaper="$WALL"
+        ;;
+    *hyprland*)
+        hyprctl hyprpaper preload "$WALL"
+        hyprctl hyprpaper wallpaper ",$WALL"
+        ;;
+    *)
+        echo "ArchCore wallpaper: $WALL"
+        ;;
+esac

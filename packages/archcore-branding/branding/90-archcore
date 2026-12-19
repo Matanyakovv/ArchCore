@@ -7,3 +7,9 @@ picture-uri='file:///usr/share/backgrounds/archcore-brand.png'
 [org/gnome/desktop/background]
 picture-uri='file:///usr/share/backgrounds/archcore-brand.png'
 picture-uri-dark='file:///usr/share/backgrounds/archcore-brand.png'
+
+[org/mate/desktop/background]
+picture-filename='/usr/share/backgrounds/archcore-brand.png'
+
+[org/gnome/login-screen]
+logo='/usr/share/pixmaps/archcore-brand.png'
