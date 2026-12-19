@@ -62,3 +62,12 @@ class Plugin:
 
         subprocess.run(["systemctl", "--root=" + str(target), "enable", "--force", "gdm.service"], check=True)
         print("ArchCore branding installed")
+        key = target / "etc/archcore-signing.asc"
+        copyfile("/usr/share/archcore/archcore-signing.asc", key)
+        subprocess.run(["arch-chroot", str(target), "pacman-key", "--init"], check=True)
+        subprocess.run(["arch-chroot", str(target), "pacman-key", "--add", "/etc/archcore-signing.asc"], check=True)
+        subprocess.run(["arch-chroot", str(target), "pacman-key", "--lsign-key", "9DD967F7CAF5FCE9E77E5720DB369F2B4D018E3C"], check=True)
+        conf = target / "etc/pacman.conf"
+        if "[archcore]" not in conf.read_text():
+            with conf.open("a") as f:
+                f.write("\n" + Path("/usr/share/archcore/repository.conf").read_text())
